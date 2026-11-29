@@ -1,4 +1,4 @@
-# YMH219-NotepadApp — Not Defteri
+﻿# YMH219-NotepadApp — Not Defteri
 
 Nesne Tabanlı Programlama (YMH 219) ek uygulama ödevi. Notları bilgisayarda kalıcı saklayan, **C# / .NET Windows Forms** tabanlı bir not defteridir. Notlar JSON olarak serileştirilir; uygulama kapatılıp açılsa bile otomatik geri yüklenir.
 
@@ -11,7 +11,7 @@ Nesne Tabanlı Programlama (YMH 219) ek uygulama ödevi. Notları bilgisayarda k
 1. [.NET 10 SDK](https://dotnet.microsoft.com/download) (veya Visual Studio 2022 17.14+ / 2026) kurulu olmalıdır.
 2. Depoyu klonlayın:
    ```bash
-   git clone https://github.com/<kullanici-adi>/YMH219-NotepadApp.git
+   git clone https://github.com/nazlikaraagac/YMH219-NotepadApp.git
    cd YMH219-NotepadApp
    ```
 3. `YMH219-NotepadApp.sln` dosyasını Visual Studio'da açıp **F5** ile çalıştırın veya:
