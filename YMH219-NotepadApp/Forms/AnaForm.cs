@@ -18,6 +18,7 @@ public partial class AnaForm : Form
     {
         _yonetici = yonetici ?? new NotYoneticisi();
         InitializeComponent();
+        GizliMenuKur();
         KategorileriDoldur();
     }
 
@@ -63,6 +64,11 @@ public partial class AnaForm : Form
             foreach (var kat in tumKategoriler)
             {
                 cmbKategoriFiltre.Items.Add(kat);
+            }
+
+            if (_yonetici.KasaAcik)
+            {
+                cmbKategoriFiltre.Items.Add(NotYoneticisi.GizliFiltre);
             }
 
             var filtreIndex = cmbKategoriFiltre.FindStringExact(seciliFiltre);
@@ -158,7 +164,9 @@ public partial class AnaForm : Form
             _yukleniyor = false;
         }
 
-        var toplam = _yonetici.TumNotlar.Count;
+        var gizliGorunum = kategoriFiltre == NotYoneticisi.GizliFiltre;
+        var toplam = gizliGorunum ? filtrelenmis.Count : _yonetici.TumNotlar.Count;
+        lblNotlarBaslik.Text = gizliGorunum ? "🔒 Gizli Notlar" : "Notlarım";
         lblNotSayisiRozet.Text = filtrelenmis.Count == toplam
             ? $"{toplam} not"
             : $"{filtrelenmis.Count}/{toplam} not";
@@ -279,7 +287,7 @@ public partial class AnaForm : Form
             Not kaydedilen;
             if (_aktifNotId is null)
             {
-                kaydedilen = _yonetici.NotEkle(baslik, duzIcerik, rtfIcerik, kategori);
+                kaydedilen = _yonetici.NotEkle(baslik, duzIcerik, rtfIcerik, kategori, SeciliFiltreGizli);
                 _aktifNotId = kaydedilen.Id;
             }
             else

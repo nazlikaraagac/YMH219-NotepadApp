@@ -19,7 +19,7 @@ Nesne Tabanlı Programlama (YMH 219) ek uygulama ödevi. Notları bilgisayarda k
    dotnet run --project YMH219-NotepadApp
    ```
 
-Notlar `%LOCALAPPDATA%\YMH219-NotepadApp\notes.json` dosyasında saklanır.
+Notlar `%LOCALAPPDATA%\YMH219-NotepadApp\notes.json`, gizli kasa bilgisi `vault.json` dosyasında saklanır.
 
 ## Temel Özellikler
 - Başlık + içerikten oluşan notları **ekleme, listeleme, düzenleme, silme**
@@ -29,6 +29,7 @@ Notlar `%LOCALAPPDATA%\YMH219-NotepadApp\notes.json` dosyasında saklanır.
 - Eksik / boş / bozuk dosya için hata yönetimi (bozuk dosya yedeklenir, uygulama çökmez)
 - Başlık/içerikte **arama** ve **kategori** filtresi
 - `RichTextBox` ile kalın, italik, altı çizili, yazı boyutu ve renk biçimlendirme
+- **Gizli notlar:** ana parola ile korunan ayrı bölüm. Başlık ve içerik diskte AES-256-GCM ile şifrelenir (anahtar PBKDF2-SHA256, 200.000 yineleme). Kilitliyken gizli notlar listede, aramada ve dosyada okunamaz. Parola unutulursa kurtarma yoktur; kasa sıfırlanırsa gizli notlar silinir.
 - Mor ↔ mavi geçişli tema
 
 ## Mimari
@@ -36,6 +37,7 @@ Notlar `%LOCALAPPDATA%\YMH219-NotepadApp\notes.json` dosyasında saklanır.
 |---|---|
 | `Models/Not.cs` | Not sınıfı (Id, Baslik, Icerik, Kategori, tarihler) |
 | `Services/NotDeposu.cs` | JSON dosya okuma/yazma, hata yönetimi |
+| `Services/GizliKasa.cs` | Ana parola, anahtar türetme ve AES-GCM şifreleme |
 | `Services/NotYoneticisi.cs` | `List<Not>` üzerinde ekle/sil/güncelle/ara |
 | `Forms/` | Arayüz (`AnaForm`, `HakkindaForm`) |
 | `Theme/TemaPaleti.cs` | Renk paleti ve gradyan yardımcıları |

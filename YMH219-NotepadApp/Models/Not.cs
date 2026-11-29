@@ -1,4 +1,4 @@
-namespace YMH219_NotepadApp.Models;
+﻿namespace YMH219_NotepadApp.Models;
 
 /// <summary>
 /// Tek bir not kaydını temsil eden varlık sınıfı.
@@ -20,6 +20,16 @@ public class Not
     public string? ZenginIcerikRtf { get; set; }
 
     public string Kategori { get; set; } = "Genel";
+
+    /// <summary>Gizli not mu? Gizli notlar yalnızca kasa açıkken görünür ve diskte şifreli saklanır.</summary>
+    public bool Gizli { get; set; }
+
+    /// <summary>Gizli notun şifrelenmiş (başlık + içerik) verisi. Düz not için null.</summary>
+    public string? SifreliVeri { get; set; }
+
+    /// <summary>Çalışma zamanı durumu: gizli not şu an kilitli (içeriği çözülmemiş) mi?</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool Kilitli { get; set; }
 
     public DateTime OlusturmaTarihi { get; set; } = DateTime.Now;
 
