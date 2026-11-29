@@ -32,14 +32,29 @@ public partial class AnaForm
 
         var yardimIndex = msAnaMenu.Items.IndexOf(mnuYardim);
         msAnaMenu.Items.Insert(yardimIndex < 0 ? msAnaMenu.Items.Count : yardimIndex, _mnuGizli);
+
+        // Menüyü gözden kaçırmamak için üst şeritte de görünür bir düğme.
+        _btnGizli = new Button
+        {
+            Size = new Size(108, 36),
+            Anchor = AnchorStyles.Top | AnchorStyles.Right,
+            Location = new Point(btnYeniNot.Left - 116, btnYeniNot.Top)
+        };
+        StilBaslikButonuUygula(_btnGizli, TemaPaleti.MorKoyu, TemaPaleti.GecisOrta);
+        _btnGizli.Click += KasaKilit_Click;
+        pnlUstBaslik.Controls.Add(_btnGizli);
+
         GizliMenuGuncelle();
     }
+
+    private Button _btnGizli = null!;
 
     private bool SeciliFiltreGizli =>
         cmbKategoriFiltre.SelectedItem?.ToString() == NotYoneticisi.GizliFiltre;
 
     private void GizliMenuGuncelle()
     {
+        _btnGizli.Text = _yonetici.KasaAcik ? "🔓 Kilitle" : "🔒 Gizli";
         var acik = _yonetici.KasaAcik;
         _mnuKasaKilit.Text = acik
             ? "Gizli Bölümü Kilitle"
@@ -105,6 +120,7 @@ public partial class AnaForm
         }
 
         KategorileriDoldur();
+        GizliMenuGuncelle();
         cmbKategoriFiltre.SelectedItem = NotYoneticisi.GizliFiltre; // listeyi gizli görünüme geçirir
         DurumGuncelle($"🔓 Gizli bölüm açıldı ({_yonetici.GizliNotSayisi} gizli not).");
     }
@@ -130,6 +146,7 @@ public partial class AnaForm
         }
 
         _yonetici.KasayiKilitle();
+        GizliMenuGuncelle();
 
         KategorileriDoldur(); // gizli filtre seçeneğini kaldırır, filtre "Tümü"ne döner
         if (aktifGizliydi)
@@ -234,6 +251,7 @@ public partial class AnaForm
         try
         {
             var silinen = _yonetici.KasayiSifirla();
+            GizliMenuGuncelle();
             KategorileriDoldur();
             if (aktifGizliydi)
             {
