@@ -1,16 +1,23 @@
+using YMH219_NotepadApp.Forms;
+
 namespace YMH219_NotepadApp;
 
-static class Program
+internal static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
-    static void Main()
+    private static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+
+        Application.ThreadException += (_, args) =>
+        {
+            MessageBox.Show(
+                $"Beklenmeyen bir arayüz hatası oluştu:\n{args.Exception.Message}",
+                "Uygulama Hatası",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        };
+
+        Application.Run(new AnaForm());
+    }
 }
